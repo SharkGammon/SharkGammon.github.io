@@ -113,29 +113,40 @@ img { max-width: 100%; display: block; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  padding: 28px 24px 40px;
+  padding: 0;
+  margin: 0;
   text-align: center;
+  overflow: hidden;
 }
 .hero img {
   display: block;
-  margin: 0 auto;
-  width: auto;
-  max-width: 100%;
+  width: 100%;
+  max-width: none;
   height: auto;
-  max-height: 78vh;
+  margin: 0;
 }
-@media (max-width: 680px) {
-  .hero { padding: 0; }
-  .hero img { width: 100%; max-width: none; max-height: none; }
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  background: linear-gradient(to top, rgba(4, 13, 25, 0.78), transparent);
+  pointer-events: none;
 }
 .hero-cta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6%;
   display: flex;
   justify-content: center;
   gap: 16px;
-  margin-top: 28px;
+  z-index: 2;
 }
 @media (max-width: 680px) {
-  .hero-cta { margin-top: 20px; padding: 0 16px; }
+  .hero-cta { bottom: 4%; gap: 10px; padding: 0 16px; }
   .hero-cta .btn { padding: 8px 16px; font-size: 13px; }
 }
 
