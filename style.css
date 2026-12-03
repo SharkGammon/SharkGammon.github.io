@@ -120,7 +120,7 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #0f2d52 0%, #0a1628 100%);
+  background: var(--bg);
 }
 .hero img {
   width: 100%;
