@@ -119,14 +119,6 @@ img { max-width: 100%; display: block; }
 .hero img {
   width: 100%;
   display: block;
-  height: 62vh;
-  min-height: 420px;
-  max-height: 620px;
-  object-fit: cover;
-  object-position: 50% 42%;
-}
-@media (max-width: 680px) {
-  .hero img { height: auto; min-height: 0; max-height: none; object-fit: initial; }
 }
 .hero::after {
   content: "";
