@@ -113,17 +113,23 @@ img { max-width: 100%; display: block; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
+  overflow: hidden;
   padding: 0;
   margin: 0;
-  text-align: center;
-  overflow: hidden;
+  height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0f2d52 0%, #0a1628 100%);
 }
 .hero img {
-  display: block;
-  width: 100%;
-  max-width: none;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
   height: auto;
-  margin: 0;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
 }
 .hero::after {
   content: "";
@@ -131,7 +137,7 @@ img { max-width: 100%; display: block; }
   left: 0;
   right: 0;
   bottom: 0;
-  height: 32%;
+  height: 28%;
   background: linear-gradient(to top, rgba(4, 13, 25, 0.78), transparent);
   pointer-events: none;
 }
@@ -139,13 +145,23 @@ img { max-width: 100%; display: block; }
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 6%;
+  bottom: 5%;
   display: flex;
   justify-content: center;
   gap: 16px;
   z-index: 2;
 }
 @media (max-width: 680px) {
+  .hero {
+    height: auto;
+    display: block;
+  }
+  .hero img {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    height: auto;
+  }
   .hero-cta { bottom: 4%; gap: 10px; padding: 0 16px; }
   .hero-cta .btn { padding: 8px 16px; font-size: 13px; }
 }
