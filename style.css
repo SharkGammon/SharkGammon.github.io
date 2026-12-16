@@ -134,16 +134,30 @@ img { max-width: 100%; display: block; }
   background: linear-gradient(to top, rgba(4, 13, 25, 0.78), transparent);
   pointer-events: none;
 }
+.hero-media { position: relative; }
 .hero-cta {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 5%;
+  bottom: calc(3.5% + 30px);
   display: flex;
   justify-content: center;
   gap: 16px;
   z-index: 2;
 }
+.latest-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3.5%;
+  z-index: 2;
+  text-align: center;
+  font-size: 13.5px;
+  color: #cfe3f5;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+.latest-line strong { color: #fff; }
+.latest-line a { margin-left: 4px; }
 @media (max-width: 680px) {
   .hero {
     height: auto;
@@ -156,6 +170,14 @@ img { max-width: 100%; display: block; }
     height: auto;
   }
   .hero-cta { bottom: 4%; gap: 10px; padding: 0 16px; }
+  .latest-line {
+    position: relative;
+    bottom: auto;
+    padding: 8px 12px 10px;
+    font-size: 12px;
+    background: var(--bg);
+    text-shadow: none;
+  }
   .hero-cta .btn { padding: 8px 16px; font-size: 13px; }
 }
 
